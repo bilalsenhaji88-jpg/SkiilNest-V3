@@ -31,3 +31,34 @@ CREATE TABLE courses (
         ON DELETE RESTRICT
         ON UPDATE CASCADE
 );
+
+
+CREATE TABLE users (
+    id_users INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('apprenant', 'admin') NOT NULL DEFAULT 'apprenant',
+    date_creation   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    
+);
+
+
+
+CREATE TABLE enrollments (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    id_user INT NOT NULL,
+    id_courses INT NOT NULL,
+    enroll_date DATE NOT NULL DEFAULT (CURRENT_DATE),
+    progression INT NOT NULL DEFAULT 0 CHECK ( progression BETWEEN 0 AND 100),
+    UNIQUE (id_user, id_courses),
+
+    FOREIGN KEY (id_user) REFERENCES users(id_users) ON DELETE CASCADE,
+    FOREIGN KEY (id_courses) REFERENCES courses(id_courses) ON DELETE RESTRICT
+)
+
+
+
+
+
+
